@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - AI Smart School</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .pricing-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .pricing-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .pricing-section {
+            padding: 80px 20px;
+            background: var(--light-bg);
+        }
+
+        .pricing-toggle {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .toggle-buttons {
+            display: inline-flex;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .toggle-btn {
+            padding: 0.75rem 2rem;
+            background: transparent;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 3px solid var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--success-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .plan-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+
+        .billing-period {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: var(--text-dark);
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: var(--success-color);
+            font-weight: bold;
+            margin-right: 0.75rem;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--secondary-color);
+        }
+
+        .cta-button.secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--light-bg);
+        }
+
+        .faq-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .faq-item:hover {
+            background: #e2e8f0;
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>🤖 AI Smart School</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#curriculum">AI Curriculum</a></li>
+                <li><a href="operations.html">School Operations</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="pricing-hero">
+            <h1>Choose Your Plan</h1>
+            <p>Flexible pricing for schools of all sizes</p>
+        </section>
+
+        <section class="pricing-section">
+            <div class="container">
+                <div class="pricing-toggle">
+                    <div class="toggle-buttons">
+                        <button class="toggle-btn active">Monthly</button>
+                        <button class="toggle-btn">Annual (Save 20%)</button>
+                    </div>
+                </div>
+
+                <div class="pricing-cards">
+                    <!-- Basic Plan -->
+                    <div class="pricing-card">
+                        <h3 class="plan-name">Basic</h3>
+                        <p class="plan-description">Perfect for small schools starting with AI education</p>
+                        <div class="price">$499<span>/month</span></div>
+                        <p class="billing-period">Billed monthly</p>
+                        <ul class="features-list">
+                            <li>Up to 100 students</li>
+                            <li>AI Curriculum (Grades 1-6)</li>
+                            <li>Basic student management</li>
+                            <li>Parent communication portal</li>
+                            <li>Email support</li>
+                            <li>Monthly progress reports</li>
+                        </ul>
+                        <button class="cta-button secondary">Get Started</button>
+                    </div>
+
+                    <!-- Professional Plan (Featured) -->
+                    <div class="pricing-card featured">
+                        <span class="badge">Most Popular</span>
+                        <h3 class="plan-name">Professional</h3>
+                        <p class="plan-description">Comprehensive solution for growing institutions</p>
+                        <div class="price">$999<span>/month</span></div>
+                        <p class="billing-period">Billed monthly</p>
+                        <ul class="features-list">
+                            <li>Up to 500 students</li>
+                            <li>AI Curriculum (Grades 1-12)</li>
+                            <li>Advanced analytics dashboard</li>
+                            <li>Attendance & performance tracking</li>
+                            <li>Teacher training programs</li>
+                            <li>Priority support (24/7)</li>
+                            <li>Custom integrations</li>
+                            <li>Weekly reports & insights</li>
+                        </ul>
+                        <button class="cta-button">Get Started</button>
+                    </div>
+
+                    <!-- Enterprise Plan -->
+                    <div class="pricing-card">
+                        <h3 class="plan-name">Enterprise</h3>
+                        <p class="plan-description">Complete solution for large educational institutions</p>
+                        <div class="price">Custom</div>
+                        <p class="billing-period">Contact us for pricing</p>
+                        <ul class="features-list">
+                            <li>Unlimited students</li>
+                            <li>Full AI Curriculum suite</li>
+                            <li>White-label solution</li>
+                            <li>Dedicated account manager</li>
+                            <li>On-site training & support</li>
+                            <li>API access</li>
+                            <li>Custom feature development</li>
+                            <li>SLA guarantees</li>
+                            <li>Multi-campus support</li>
+                        </ul>
+                        <button class="cta-button secondary">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">Can I change my plan later?</div>
+                        <div class="faq-answer">Yes, you can upgrade or downgrade your plan at any time. Changes take effect at the start of the next billing cycle.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Is there a free trial available?</div>
+                        <div class="faq-answer">Yes, we offer a 30-day free trial for all plans. No credit card required to start.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">What payment methods do you accept?</div>
+                        <div class="faq-answer">We accept all major credit cards, wire transfers, and purchase orders for annual plans.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Do you offer discounts for annual billing?</div>
+                        <div class="faq-answer">Yes, save 20% when you choose annual billing. That's like getting 2 months free!</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">What kind of support is included?</div>
+                        <div class="faq-answer">Basic plans include email support, Professional includes 24/7 priority support, and Enterprise includes a dedicated account manager.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Can I cancel anytime?</div>
+                        <div class="faq-answer">Yes, there are no long-term contracts. You can cancel your subscription at any time.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="cookies.html">Cookie Policy</a>
+                <a href="about.html">About Us</a>
+                <a href="pricing.html">Pricing</a>
+            </div>
+            <p>&copy; 2025 AI Smart School. All rights reserved.</p>
+            <p>Empowering the next generation with AI education</p>
+        </div>
+    </footer>
+    <!-- Floating Chat Button -->
+    <a href="chat.html" class="floating-chat-btn" title="Live Chat Support">
+        💬
+        <span class="chat-badge">3</span>
+    </a>
+</body>
+</html>

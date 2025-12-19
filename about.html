@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AI Smart School</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .story-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .story-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .story-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-vision {
+            padding: 80px 20px;
+            background: var(--light-bg);
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .mv-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .mv-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .values-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .values-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light-bg);
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .value-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .team-section {
+            padding: 80px 20px;
+            background: var(--light-bg);
+        }
+
+        .team-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .member-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .member-role {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .member-bio {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .stats-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>🤖 AI Smart School</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#curriculum">AI Curriculum</a></li>
+                <li><a href="operations.html">School Operations</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-hero">
+            <h1>About AI Smart School</h1>
+            <p>Pioneering the future of education through artificial intelligence</p>
+        </section>
+
+        <section class="story-section">
+            <div class="story-content">
+                <h2>Our Story</h2>
+                <p>Founded in 2020, AI Smart School was born from a simple yet powerful vision: to prepare every student for the AI-driven future that awaits them. Our founders, a team of educators, technologists, and AI researchers, recognized that traditional education was not keeping pace with the rapid advancement of artificial intelligence and technology.</p>
+                
+                <p>We saw an urgent need to integrate AI education into the curriculum from an early age, not as an afterthought, but as a fundamental part of learning. What started as a pilot program with 50 students has now grown into a comprehensive educational platform serving over 1,250 students across multiple schools.</p>
+                
+                <p>Our approach is unique: we don't just teach about AI; we use AI to enhance every aspect of the learning experience. From personalized learning paths to intelligent performance analytics, we leverage cutting-edge technology to ensure every student reaches their full potential.</p>
+                
+                <p>Today, AI Smart School stands at the forefront of educational innovation, helping schools worldwide prepare their students not just to adapt to the future, but to shape it.</p>
+            </div>
+        </section>
+
+        <section class="mission-vision">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <h3>🎯 Our Mission</h3>
+                    <p>To democratize AI education and empower students from all backgrounds with the knowledge, skills, and mindset needed to thrive in an AI-powered world. We believe that every child deserves the opportunity to understand and harness the power of artificial intelligence, regardless of their starting point.</p>
+                </div>
+                <div class="mv-card">
+                    <h3>🔭 Our Vision</h3>
+                    <p>To become the global standard for AI education, creating a generation of students who are not just consumers of technology, but creators and innovators. We envision a world where AI literacy is as fundamental as reading and mathematics, and where every student has the tools to build the future they imagine.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>1,250+</h3>
+                    <p>Active Students</p>
+                </div>
+                <div class="stat-item">
+                    <h3>85</h3>
+                    <p>Expert Teachers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>12</h3>
+                    <p>Grade Levels</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Success Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="values-section">
+            <h2>Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h4>Innovation</h4>
+                    <p>We constantly push boundaries and embrace new technologies to provide the best learning experience.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h4>Inclusivity</h4>
+                    <p>We believe AI education should be accessible to all students, regardless of background or ability.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h4>Growth</h4>
+                    <p>We foster a culture of continuous learning and improvement for students and educators alike.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">⚖️</div>
+                    <h4>Ethics</h4>
+                    <p>We teach responsible AI development and use, emphasizing fairness, transparency, and accountability.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🎓</div>
+                    <h4>Excellence</h4>
+                    <p>We strive for the highest standards in curriculum design, teaching methods, and student outcomes.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌍</div>
+                    <h4>Impact</h4>
+                    <p>We measure success by the positive change we create in students' lives and society.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <h2>Meet Our Leadership Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">👨‍💼</div>
+                    <h3 class="member-name">Dr. James Chen</h3>
+                    <p class="member-role">Founder & CEO</p>
+                    <p class="member-bio">Ph.D. in Computer Science from MIT. Former AI researcher at Google. 15+ years in education technology.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩‍🏫</div>
+                    <h3 class="member-name">Sarah Williams</h3>
+                    <p class="member-role">Chief Academic Officer</p>
+                    <p class="member-bio">M.Ed. in Curriculum Design. 20 years of teaching experience. Passionate about innovative pedagogy.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👨‍💻</div>
+                    <h3 class="member-name">Michael Rodriguez</h3>
+                    <p class="member-role">Chief Technology Officer</p>
+                    <p class="member-bio">Former Principal Engineer at Microsoft. Expert in AI/ML systems and educational platforms.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩‍🔬</div>
+                    <h3 class="member-name">Dr. Priya Patel</h3>
+                    <p class="member-role">Head of AI Research</p>
+                    <p class="member-bio">Ph.D. in Machine Learning. Published researcher in AI ethics and education applications.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="cookies.html">Cookie Policy</a>
+                <a href="about.html">About Us</a>
+                <a href="pricing.html">Pricing</a>
+            </div>
+            <p>&copy; 2025 AI Smart School. All rights reserved.</p>
+            <p>Empowering the next generation with AI education</p>
+        </div>
+    </footer>
+    <!-- Floating Chat Button -->
+    <a href="chat.html" class="floating-chat-btn" title="Live Chat Support">
+        💬
+        <span class="chat-badge">3</span>
+    </a>
+</body>
+</html>

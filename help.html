@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - AI Smart School</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .help-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .help-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .help-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 30px auto 0;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .help-content {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .support-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .category-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .faq-section {
+            background: var(--light-bg);
+            padding: 80px 20px;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #666;
+            padding-top: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-top: 15px;
+        }
+
+        .contact-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .contact-method {
+            text-align: center;
+            padding: 30px;
+            background: var(--light-bg);
+            border-radius: 15px;
+        }
+
+        .contact-method-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-method h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .contact-method a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--light-bg);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .knowledge-base {
+            padding: 80px 20px;
+            background: var(--light-bg);
+        }
+
+        .knowledge-base h2 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .kb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .kb-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .kb-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .kb-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .kb-item h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .kb-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .success-message {
+            display: none;
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .help-hero h1 {
+                font-size: 2rem;
+            }
+
+            .faq-section h2,
+            .contact-section h2,
+            .knowledge-base h2 {
+                font-size: 2rem;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>🤖 AI Smart School</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#curriculum">AI Curriculum</a></li>
+                <li><a href="operations.html">School Operations</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="help-hero">
+        <h1>❓ Help & Support Center</h1>
+        <p>Find answers, get help, and learn more about AI Smart School</p>
+        <div class="search-box">
+            <input type="text" placeholder="Search for help articles, FAQs, guides..." id="searchInput">
+            <button onclick="searchHelp()">Search</button>
+        </div>
+    </section>
+
+    <!-- Support Categories -->
+    <section class="help-content">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--primary-color); font-size: 2.5rem; margin-bottom: 50px;">How can we help you?</h2>
+            <div class="support-categories">
+                <div class="category-card" onclick="scrollToSection('faq')">
+                    <div class="category-icon">💡</div>
+                    <h3>Getting Started</h3>
+                    <p>Learn the basics and set up your account</p>
+                </div>
+                <div class="category-card" onclick="scrollToSection('faq')">
+                    <div class="category-icon">🎓</div>
+                    <h3>Academic Support</h3>
+                    <p>Curriculum questions and learning resources</p>
+                </div>
+                <div class="category-card" onclick="scrollToSection('contact')">
+                    <div class="category-icon">💻</div>
+                    <h3>Technical Support</h3>
+                    <p>Platform issues and troubleshooting</p>
+                </div>
+                <div class="category-card" onclick="scrollToSection('contact')">
+                    <div class="category-icon">💳</div>
+                    <h3>Billing & Payments</h3>
+                    <p>Pricing, subscriptions, and invoices</p>
+                </div>
+                <div class="category-card" onclick="location.href='chat.html'">
+                    <div class="category-icon">💬</div>
+                    <h3>Live Chat</h3>
+                    <p>Chat with our support team in real-time</p>
+                </div>
+                <div class="category-card" onclick="scrollToSection('knowledge')">
+                    <div class="category-icon">📚</div>
+                    <h3>Knowledge Base</h3>
+                    <p>Guides, tutorials, and documentation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2>🙋 Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">What is AI Smart School?</div>
+                    <div class="faq-answer">
+                        AI Smart School is a comprehensive educational platform that integrates artificial intelligence and modern technology into traditional schooling. We offer AI-focused curriculum for students from Standard 1 to 12, along with complete school management solutions.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">How do I enroll my child?</div>
+                    <div class="faq-answer">
+                        You can enroll your child by visiting our Pricing page, selecting the appropriate plan, and completing the registration process. Our team will contact you within 24 hours to complete the enrollment and provide access credentials.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">What age groups do you support?</div>
+                    <div class="faq-answer">
+                        We support students from ages 6-18, covering Standard 1 through Standard 12. Each grade has age-appropriate AI curriculum designed by education experts and AI professionals.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">Do students need prior coding experience?</div>
+                    <div class="faq-answer">
+                        No prior coding experience is required! Our curriculum starts with foundational concepts for younger students and progressively builds up to advanced topics. Each level is designed for beginners in that age group.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">What tools and software are used?</div>
+                    <div class="faq-answer">
+                        We use a variety of age-appropriate tools including Scratch Jr for younger students, Python for intermediate learners, and industry-standard tools like TensorFlow and PyTorch for advanced students. All software is provided as part of the curriculum.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">Can I try before subscribing?</div>
+                    <div class="faq-answer">
+                        Yes! We offer a 14-day free trial for all new students. You'll get full access to the platform, curriculum materials, and support during the trial period with no credit card required.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">How do I access the dashboard and reports?</div>
+                    <div class="faq-answer">
+                        Once enrolled, you'll receive login credentials. You can access the Dashboard from the main navigation menu to view analytics, progress reports, and assignments. Parents and teachers have separate dashboards with appropriate access levels.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">What if I need technical support?</div>
+                    <div class="faq-answer">
+                        Our technical support team is available 24/7 via live chat, email at support@aismartschool.com, or phone at +1-800-AI-SCHOOL. You can also submit a support ticket through this page, and we'll respond within 2 hours.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">Are there any additional fees?</div>
+                    <div class="faq-answer">
+                        No hidden fees! The subscription price includes all curriculum materials, software licenses, assessments, and support. Optional services like 1-on-1 tutoring or advanced certification programs are available at additional cost.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">Can I cancel my subscription?</div>
+                    <div class="faq-answer">
+                        Yes, you can cancel anytime. For monthly plans, cancellation takes effect at the end of the billing cycle. Annual plans are refundable on a pro-rata basis within the first 90 days.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>📞 Contact Us</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 50px;">Get in touch with our support team</p>
+
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-method-icon">📧</div>
+                    <h3>Email Support</h3>
+                    <p>Response within 2 hours</p>
+                    <a href="mailto:support@aismartschool.com">support@aismartschool.com</a>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-method-icon">📱</div>
+                    <h3>Phone Support</h3>
+                    <p>24/7 Available</p>
+                    <a href="tel:+18002476665">+1-800-AI-SCHOOL</a>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-method-icon">💬</div>
+                    <h3>Live Chat</h3>
+                    <p>Instant messaging</p>
+                    <a href="chat.html">Start Chat →</a>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-method-icon">🌐</div>
+                    <h3>Social Media</h3>
+                    <p>Follow us for updates</p>
+                    <a href="#">@AISmartSchool</a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <div class="success-message" id="successMessage">
+                    ✓ Your message has been sent successfully! We'll get back to you within 2 hours.
+                </div>
+                <h3 style="margin-bottom: 20px; color: var(--primary-color);">Send us a message</h3>
+                <form id="supportForm" onsubmit="submitSupportForm(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Support Category *</label>
+                        <select id="category" required>
+                            <option value="">Select a category</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="academic">Academic Support</option>
+                            <option value="billing">Billing & Payments</option>
+                            <option value="enrollment">Enrollment Questions</option>
+                            <option value="feedback">Feedback & Suggestions</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge Base -->
+    <section class="knowledge-base" id="knowledge">
+        <div class="container">
+            <h2>📖 Knowledge Base</h2>
+            <div class="kb-grid">
+                <a href="index.html#curriculum" class="kb-item">
+                    <div class="kb-icon">📚</div>
+                    <h3>Curriculum Guide</h3>
+                    <p>Detailed breakdown of all courses</p>
+                </a>
+                <a href="dashboard.html" class="kb-item">
+                    <div class="kb-icon">📊</div>
+                    <h3>Using Dashboard</h3>
+                    <p>Navigate analytics and reports</p>
+                </a>
+                <a href="assignments.html" class="kb-item">
+                    <div class="kb-icon">📝</div>
+                    <h3>Assignments Guide</h3>
+                    <p>Submit and track assignments</p>
+                </a>
+                <a href="2fa.html" class="kb-item">
+                    <div class="kb-icon">🔐</div>
+                    <h3>Security Setup</h3>
+                    <p>Enable two-factor authentication</p>
+                </a>
+                <a href="pricing.html" class="kb-item">
+                    <div class="kb-icon">💳</div>
+                    <h3>Pricing & Plans</h3>
+                    <p>Compare subscription options</p>
+                </a>
+                <a href="about.html" class="kb-item">
+                    <div class="kb-icon">ℹ️</div>
+                    <h3>About Platform</h3>
+                    <p>Learn about our mission</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="cookies.html">Cookie Policy</a>
+                <a href="about.html">About Us</a>
+                <a href="pricing.html">Pricing</a>
+            </div>
+            <p>&copy; 2025 AI Smart School. All rights reserved.</p>
+            <p>Empowering the next generation with AI education</p>
+        </div>
+    </footer>
+
+    <!-- Floating Chat Button -->
+    <a href="chat.html" class="floating-chat-btn" title="Live Chat Support">
+        💬
+        <span class="chat-badge">3</span>
+    </a>
+
+    <script>
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function searchHelp() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm.trim()) {
+                // Simulate search - in production, this would query a real search API
+                alert(`Searching for: "${searchTerm}"\n\nIn a production environment, this would display relevant help articles and FAQs.`);
+            }
+        }
+
+        function submitSupportForm(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                category: document.getElementById('category').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Store in localStorage (in production, send to server)
+            const supportTickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+            supportTickets.push(formData);
+            localStorage.setItem('supportTickets', JSON.stringify(supportTickets));
+
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('supportForm').reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+
+            console.log('Support ticket submitted:', formData);
+        }
+
+        // Allow Enter key to search
+        document.getElementById('searchInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                searchHelp();
+            }
+        });
+    </script>
+</body>
+</html>

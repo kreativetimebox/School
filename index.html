@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Smart School - Comprehensive AI-powered school management system">
+    <meta name="theme-color" content="#2563eb">
+    <title>AI Smart School - Management & AI Curriculum</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .install-prompt {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1000;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translate(-50%, 100px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        
+        .install-prompt button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .install-btn {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .install-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .dismiss-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>🤖 AI Smart School</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#curriculum">AI Curriculum</a></li>
+                <li><a href="operations.html">School Operations</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Welcome to AI Smart School</h2>
+                <p>Revolutionizing Education with AI-Powered Learning</p>
+                <p class="subtitle">Comprehensive AI Curriculum for Standards 1-12</p>
+            </div>
+        </section>
+
+        <!-- School Operations Section -->
+        <section id="operations" class="operations">
+            <div class="container">
+                <h2>School Operations Dashboard</h2>
+                <div class="operations-grid">
+                    <div class="operation-card">
+                        <div class="icon">📚</div>
+                        <h3>Student Management</h3>
+                        <p>Track student enrollment, attendance, and performance</p>
+                        <div class="stats">
+                            <span class="stat-number">1,250</span>
+                            <span class="stat-label">Active Students</span>
+                        </div>
+                    </div>
+                    <div class="operation-card">
+                        <div class="icon">👨‍🏫</div>
+                        <h3>Faculty Management</h3>
+                        <p>Manage teachers, schedules, and assignments</p>
+                        <div class="stats">
+                            <span class="stat-number">85</span>
+                            <span class="stat-label">Teachers</span>
+                        </div>
+                    </div>
+                    <div class="operation-card">
+                        <div class="icon">📊</div>
+                        <h3>Performance Analytics</h3>
+                        <p>AI-powered insights on student progress</p>
+                        <div class="stats">
+                            <span class="stat-number">98%</span>
+                            <span class="stat-label">Success Rate</span>
+                        </div>
+                    </div>
+                    <div class="operation-card">
+                        <div class="icon">💰</div>
+                        <h3>Finance Management</h3>
+                        <p>Track fees, expenses, and budget</p>
+                        <div class="stats">
+                            <span class="stat-number">$2.5M</span>
+                            <span class="stat-label">Annual Budget</span>
+                        </div>
+                    </div>
+                    <div class="operation-card">
+                        <div class="icon">📅</div>
+                        <h3>Timetable Management</h3>
+                        <p>Automated scheduling with AI optimization</p>
+                        <div class="stats">
+                            <span class="stat-number">450</span>
+                            <span class="stat-label">Weekly Classes</span>
+                        </div>
+                    </div>
+                    <div class="operation-card">
+                        <div class="icon">🔔</div>
+                        <h3>Communication Hub</h3>
+                        <p>Parent-teacher messaging and notifications</p>
+                        <div class="stats">
+                            <span class="stat-number">5,000+</span>
+                            <span class="stat-label">Messages/Month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Curriculum Section -->
+        <section id="curriculum" class="curriculum">
+            <div class="container">
+                <h2>AI & Technology Curriculum</h2>
+                <p class="section-description">Comprehensive AI-based learning program designed for students from Standard 1 to 12</p>
+                
+                <div class="grade-selector">
+                    <h3>Select Standard:</h3>
+                    <div class="grade-buttons">
+                        <button class="grade-btn active" onclick="showGrade(1)">Standard 1</button>
+                        <button class="grade-btn" onclick="showGrade(2)">Standard 2</button>
+                        <button class="grade-btn" onclick="showGrade(3)">Standard 3</button>
+                        <button class="grade-btn" onclick="showGrade(4)">Standard 4</button>
+                        <button class="grade-btn" onclick="showGrade(5)">Standard 5</button>
+                        <button class="grade-btn" onclick="showGrade(6)">Standard 6</button>
+                        <button class="grade-btn" onclick="showGrade(7)">Standard 7</button>
+                        <button class="grade-btn" onclick="showGrade(8)">Standard 8</button>
+                        <button class="grade-btn" onclick="showGrade(9)">Standard 9</button>
+                        <button class="grade-btn" onclick="showGrade(10)">Standard 10</button>
+                        <button class="grade-btn" onclick="showGrade(11)">Standard 11</button>
+                        <button class="grade-btn" onclick="showGrade(12)">Standard 12</button>
+                    </div>
+                </div>
+
+                <div id="syllabus-container" class="syllabus-container">
+                    <!-- Syllabus content will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2>About AI Smart School</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our Mission</h3>
+                        <p>To prepare students for the AI-driven future by integrating cutting-edge artificial intelligence education into traditional schooling from an early age.</p>
+                        
+                        <h3>Why AI Education?</h3>
+                        <ul>
+                            <li>🎯 Prepares students for future careers in tech</li>
+                            <li>🧠 Develops critical thinking and problem-solving skills</li>
+                            <li>🚀 Hands-on experience with emerging technologies</li>
+                            <li>🌐 Global competitiveness in digital economy</li>
+                        </ul>
+                    </div>
+                    <div class="about-features">
+                        <div class="feature-box">
+                            <h4>Progressive Learning</h4>
+                            <p>Age-appropriate AI concepts from basics to advanced</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Hands-on Projects</h4>
+                            <p>Real-world applications and interactive coding</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Expert Faculty</h4>
+                            <p>Teachers trained in AI and modern pedagogy</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4>Industry Partnerships</h4>
+                            <p>Collaborations with tech companies</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="cookies.html">Cookie Policy</a>
+                <a href="about.html">About Us</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="help.html">Help & Support</a>
+            </div>
+            <p>&copy; 2025 AI Smart School. All rights reserved.</p>
+            <p>Empowering the next generation with AI education</p>
+        </div>
+    </footer>
+
+    <!-- Install PWA Prompt -->
+    <div class="install-prompt" id="installPrompt">
+        <div>
+            <strong>📱 Install AI Smart School</strong>
+            <p style="margin: 0.25rem 0 0; color: #64748b; font-size: 0.9rem;">Access the app offline and get a native experience</p>
+        </div>
+        <button class="install-btn" id="installButton">Install</button>
+        <button class="dismiss-btn" onclick="document.getElementById('installPrompt').style.display='none'">Later</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="i18n.js"></script>
+    
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registered successfully:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install prompt after 3 seconds
+            setTimeout(() => {
+                document.getElementById('installPrompt').style.display = 'flex';
+            }, 3000);
+        });
+
+        document.getElementById('installButton').addEventListener('click', async () => {
+            if (!deferredPrompt) {
+                return;
+            }
+            
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            
+            console.log(`User response to install prompt: ${outcome}`);
+            
+            deferredPrompt = null;
+            document.getElementById('installPrompt').style.display = 'none';
+        });
+
+        window.addEventListener('appinstalled', () => {
+            console.log('PWA installed successfully');
+            deferredPrompt = null;
+        });
+    </script>
+
+    <!-- Floating Chat Button -->
+    <a href="chat.html" class="floating-chat-btn" title="Live Chat Support">
+        💬
+        <span class="chat-badge">3</span>
+    </a>
+</body>
+</html>
